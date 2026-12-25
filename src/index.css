@@ -200,13 +200,149 @@ body {
     0 0 0 1px rgba(255, 255, 255, 0.55);
 }
 
+.winter-night-sky {
+  background:
+    radial-gradient(ellipse at 18% 24%, rgba(32, 113, 143, 0.5), transparent 38%),
+    linear-gradient(180deg, #071328 0%, #102447 48%, #24456b 78%, #7194b3 100%);
+}
+
+.winter-aurora {
+  opacity: 0.62;
+  background:
+    radial-gradient(ellipse at 14% 25%, rgba(34, 211, 170, 0.26), transparent 32%),
+    radial-gradient(ellipse at 83% 30%, rgba(96, 165, 250, 0.2), transparent 36%);
+  filter: blur(26px);
+}
+
+.winter-moon {
+  background: radial-gradient(circle at 35% 35%, #fffef2, #d9e8f5 72%);
+  box-shadow: 0 0 28px 8px rgba(219, 234, 254, 0.34), 0 0 90px 20px rgba(191, 219, 254, 0.16);
+}
+
+.sky-star {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.58);
+  animation: starTwinkle 3s ease-in-out infinite alternate;
+}
+
+.sky-star-1 {
+  background: #fde68a;
+  box-shadow: 0 0 10px 2px rgba(253, 230, 138, 0.65);
+}
+
+.sky-star-2 {
+  width: 4px !important;
+  height: 4px !important;
+}
+
+@keyframes starTwinkle {
+  from {
+    opacity: 0.32;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.winter-snowy-horizon {
+  background:
+    radial-gradient(ellipse at 9% 100%, #f8fbff 0 17%, transparent 17.5%),
+    radial-gradient(ellipse at 74% 112%, #f8fbff 0 24%, transparent 24.5%),
+    linear-gradient(to top, rgba(239, 248, 255, 0.82), transparent 72%);
+}
+
+.santa-flight {
+  position: absolute;
+  top: 17%;
+  left: 0;
+  width: clamp(190px, 36vw, 280px);
+  opacity: 0;
+  filter: drop-shadow(0 3px 7px rgba(2, 6, 23, 0.55));
+  animation: santaFlyby 48s linear infinite;
+}
+
+.santa-flight svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes santaFlyby {
+  0%, 8% {
+    opacity: 0;
+    transform: translateX(105vw) translateY(0);
+  }
+  10% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 1;
+    transform: translateX(35vw) translateY(-18px);
+  }
+  22%, 100% {
+    opacity: 0;
+    transform: translateX(-120%) translateY(8px);
+  }
+}
+
+.winter-theme .winter-snow-surface::before,
+.winter-theme .winter-snow-surface::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.winter-theme .winter-snow-surface::before {
+  top: 0;
+  height: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(235, 247, 255, 0.76) 72%, transparent);
+  border-radius: inherit;
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 92% 64%, 82% 86%, 70% 66%, 58% 90%, 45% 65%, 32% 82%, 20% 62%, 9% 84%, 0 67%);
+}
+
+.winter-theme .winter-snow-surface::after {
+  top: 10px;
+  height: 24px;
+  opacity: 0.42;
+  animation: tileSnowDrift 12s linear infinite;
+  background-image:
+    radial-gradient(circle, #fff 0 1.4px, transparent 1.8px),
+    radial-gradient(circle, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle, #fff 0 1.2px, transparent 1.7px);
+  background-position: 8px 3px, 25px 10px, 42px 2px;
+  background-size: 52px 18px, 64px 21px, 72px 16px;
+}
+
+.winter-theme .winter-snow-surface > :not(.absolute) {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes tileSnowDrift {
+  to {
+    background-position: 8px 21px, 25px 28px, 42px 18px;
+  }
+}
+
 /* Respect user preference for reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .animate-cloud-slow,
   .animate-cloud-medium,
   .animate-cloud-fast,
   .animate-float-bob,
-  .animate-shimmer {
+  .animate-shimmer,
+  .sky-star,
+  .santa-flight,
+  .snowflake,
+  .winter-snow-surface::after {
     animation: none !important;
   }
 }

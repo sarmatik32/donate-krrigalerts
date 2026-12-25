@@ -33,7 +33,7 @@ export default function App() {
 
   const handleToggleAnimation = () => {
     setIsAnimationPaused(!isAnimationPaused);
-    showToast(!isAnimationPaused ? 'Анімація хмар призупинена' : 'Анімація хмар відновлена');
+    showToast(!isAnimationPaused ? 'Анімацію неба призупинено' : 'Анімацію неба відновлено');
   };
 
   const handleToggleWinterTheme = () => {

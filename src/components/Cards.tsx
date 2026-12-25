@@ -115,7 +115,7 @@ export const Cards: React.FC<CardsProps> = ({ onCopySuccess }) => {
                 }
               }}
               aria-label={`Копіювати номер картки ${card.name}: ${card.number}`}
-              className="group relative w-full p-3 sm:p-4 rounded-xl sm:rounded-2xl glass-card glass-card-hover border flex flex-col justify-between overflow-hidden cursor-pointer select-none"
+              className="group relative w-full p-3 sm:p-4 rounded-xl sm:rounded-2xl glass-card glass-card-hover winter-snow-surface border flex flex-col justify-between overflow-hidden cursor-pointer select-none"
             >
               {/* Top Row: Bank Label & Chip */}
               <div className="flex items-center justify-between mb-2.5">

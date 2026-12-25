@@ -69,7 +69,7 @@ export const DonationBanks: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.08 * index + 0.1, duration: 0.35 }}
             aria-label={`Підтримати через ${bank.name}`}
-            className="group relative flex items-center justify-between p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl glass-card glass-card-hover border overflow-hidden cursor-pointer"
+            className="group relative flex items-center justify-between p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl glass-card glass-card-hover winter-snow-surface border overflow-hidden cursor-pointer"
           >
             {/* Subtle brand glow highlight on hover */}
             <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none ${bank.accentColor}`} />

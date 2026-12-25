@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { CONFIG } from '../config';
-import { Cloud, Pause, Play, Snowflake, Share2 } from 'lucide-react';
+import { Pause, Play, Snowflake, Sparkles, Share2 } from 'lucide-react';
 
 interface FooterProps {
   isAnimationPaused: boolean;
@@ -44,10 +44,10 @@ export const Footer: React.FC<FooterProps> = ({
             type="button"
             onClick={onToggleAnimation}
             className="px-2.5 py-1 rounded-lg bg-white/80 hover:bg-white text-slate-700 text-[11px] sm:text-xs font-semibold border border-slate-200/80 shadow-2xs flex items-center gap-1 transition-all active:scale-95 cursor-pointer"
-            title="Переключити рух хмар"
+            title="Переключити анімацію неба"
           >
-            <Cloud className="w-3 h-3 text-sky-500" />
-            <span>Хмари: {isAnimationPaused ? 'Пауза' : 'Рух'}</span>
+            <Sparkles className="w-3 h-3 text-sky-500" />
+            <span>Небо: {isAnimationPaused ? 'Пауза' : 'Рух'}</span>
             {isAnimationPaused ? (
               <Play className="w-2.5 h-2.5 text-emerald-600" />
             ) : (
