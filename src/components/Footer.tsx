@@ -1,17 +1,21 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { CONFIG } from '../config';
-import { Cloud, Pause, Play, Heart, Share2 } from 'lucide-react';
+import { Cloud, Pause, Play, Snowflake, Share2 } from 'lucide-react';
 
 interface FooterProps {
   isAnimationPaused: boolean;
   onToggleAnimation: () => void;
+  isWinterTheme: boolean;
+  onToggleWinterTheme: () => void;
   onSharePage: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ 
   isAnimationPaused, 
   onToggleAnimation,
+  isWinterTheme,
+  onToggleWinterTheme,
   onSharePage 
 }) => {
   return (
@@ -49,6 +53,22 @@ export const Footer: React.FC<FooterProps> = ({
             ) : (
               <Pause className="w-2.5 h-2.5 text-slate-500" />
             )}
+          </button>
+
+          {/* Winter Theme Toggle */}
+          <button
+            type="button"
+            onClick={onToggleWinterTheme}
+            className={`px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold border shadow-2xs flex items-center gap-1 transition-all active:scale-95 cursor-pointer ${
+              isWinterTheme
+                ? 'bg-sky-500 border-sky-400 text-white hover:bg-sky-600'
+                : 'bg-white/80 border-slate-200/80 text-slate-700 hover:bg-white'
+            }`}
+            title="Переключити новорічну тему зі снігом"
+            aria-pressed={isWinterTheme}
+          >
+            <Snowflake className="w-3 h-3" />
+            <span>Сніг: {isWinterTheme ? 'Увімк.' : 'Вимк.'}</span>
           </button>
 
           {/* Share Bio Page Button */}

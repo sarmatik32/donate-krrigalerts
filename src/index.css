@@ -137,6 +137,69 @@ body {
   animation: subtleShimmer 4s ease-in-out infinite;
 }
 
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(18px, 50vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(-12px, 112vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes snowfallDriftRight {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-20px, 50vh, 0) rotate(-180deg);
+  }
+  100% {
+    transform: translate3d(16px, 112vh, 0) rotate(-360deg);
+  }
+}
+
+@keyframes snowfallStraight {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(0, 112vh, 0) rotate(180deg);
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: -12vh;
+  display: block;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.9);
+  will-change: transform;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.snowflake-1 {
+  animation-name: snowfallDriftRight;
+}
+
+.snowflake-2 {
+  animation-name: snowfallStraight;
+}
+
+.winter-theme .glass-card {
+  background: rgba(239, 248, 255, 0.78);
+  border-color: rgba(224, 242, 254, 0.9);
+  box-shadow:
+    0 12px 32px -4px rgba(14, 116, 144, 0.16),
+    0 4px 12px -2px rgba(255, 255, 255, 0.75) inset,
+    0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
 /* Respect user preference for reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .animate-cloud-slow,

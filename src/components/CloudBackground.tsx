@@ -2,16 +2,22 @@ import React from 'react';
 
 interface CloudBackgroundProps {
   isAnimationPaused?: boolean;
+  isWinterTheme?: boolean;
 }
 
-export const CloudBackground: React.FC<CloudBackgroundProps> = ({ isAnimationPaused = false }) => {
+export const CloudBackground: React.FC<CloudBackgroundProps> = ({
+  isAnimationPaused = false,
+  isWinterTheme = false,
+}) => {
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none">
       {/* Sky Gradient Base */}
       <div 
-        className="absolute inset-0 bg-gradient-to-b from-[#38bdf8] via-[#7dd3fc] to-[#bae6fd]"
+        className="absolute inset-0"
         style={{
-          backgroundImage: `linear-gradient(180deg, #0284c7 0%, #38bdf8 35%, #7dd3fc 70%, #bae6fd 100%)`
+          backgroundImage: isWinterTheme
+            ? 'linear-gradient(180deg, #075985 0%, #38bdf8 38%, #bae6fd 72%, #e0f2fe 100%)'
+            : 'linear-gradient(180deg, #0284c7 0%, #38bdf8 35%, #7dd3fc 70%, #bae6fd 100%)'
         }}
       />
 

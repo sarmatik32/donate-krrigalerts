@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CloudBackground } from './components/CloudBackground';
+import { Snowfall } from './components/Snowfall';
 import { Hero } from './components/Hero';
 import { DonationBanks } from './components/DonationBanks';
 import { Cards } from './components/Cards';
@@ -12,8 +13,16 @@ import { X, QrCode, Copy, Check } from 'lucide-react';
 export default function App() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isAnimationPaused, setIsAnimationPaused] = useState<boolean>(false);
+  const [isWinterTheme, setIsWinterTheme] = useState<boolean>(() => {
+    const savedTheme = localStorage.getItem('winter-theme');
+    return savedTheme === null ? true : savedTheme === 'on';
+  });
   const [isShareModalOpen, setIsShareModalOpen] = useState<boolean>(false);
   const [isLinkCopied, setIsLinkCopied] = useState<boolean>(false);
+
+  useEffect(() => {
+    localStorage.setItem('winter-theme', isWinterTheme ? 'on' : 'off');
+  }, [isWinterTheme]);
 
   const showToast = (message: string) => {
     setToastMessage(message);
@@ -25,6 +34,14 @@ export default function App() {
   const handleToggleAnimation = () => {
     setIsAnimationPaused(!isAnimationPaused);
     showToast(!isAnimationPaused ? 'Анімація хмар призупинена' : 'Анімація хмар відновлена');
+  };
+
+  const handleToggleWinterTheme = () => {
+    setIsWinterTheme((current) => {
+      const next = !current;
+      showToast(next ? 'Новорічна тема увімкнена' : 'Новорічну тему вимкнено');
+      return next;
+    });
   };
 
   const handleSharePage = async () => {
@@ -57,9 +74,10 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen font-sans text-slate-800 antialiased selection:bg-sky-200 selection:text-sky-900 pb-4 overflow-x-hidden">
+    <div className={`relative min-h-screen font-sans text-slate-800 antialiased selection:bg-sky-200 selection:text-sky-900 pb-4 overflow-x-hidden ${isWinterTheme ? 'winter-theme' : ''}`}>
       {/* Animated Sky & Clouds Background Layer */}
-      <CloudBackground isAnimationPaused={isAnimationPaused} />
+      <CloudBackground isAnimationPaused={isAnimationPaused} isWinterTheme={isWinterTheme} />
+      {isWinterTheme && <Snowfall />}
 
       {/* Main Content Container (Mobile-first max-w-md ~480-520px) */}
       <main className="relative z-10 container mx-auto px-2 sm:px-4 py-1 sm:py-3 flex flex-col items-center">
@@ -79,6 +97,8 @@ export default function App() {
         <Footer 
           isAnimationPaused={isAnimationPaused}
           onToggleAnimation={handleToggleAnimation}
+          isWinterTheme={isWinterTheme}
+          onToggleWinterTheme={handleToggleWinterTheme}
           onSharePage={handleSharePage}
         />
       </main>
