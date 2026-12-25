@@ -206,6 +206,11 @@ body {
     linear-gradient(180deg, #071328 0%, #102447 48%, #24456b 78%, #7194b3 100%);
 }
 
+.winter-theme .winter-section-title {
+  color: #f8fafc;
+  text-shadow: 0 1px 8px rgba(2, 6, 23, 0.7);
+}
+
 .winter-aurora {
   opacity: 0.62;
   background:

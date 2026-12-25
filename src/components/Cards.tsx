@@ -85,7 +85,7 @@ export const Cards: React.FC<CardsProps> = ({ onCopySuccess }) => {
           <div className="p-1 bg-sky-500/10 backdrop-blur-md rounded-md border border-sky-200 text-sky-700">
             <CreditCard className="w-3.5 h-3.5 text-sky-600" />
           </div>
-          <h2 className="text-xs sm:text-sm font-extrabold text-slate-800 tracking-tight">
+          <h2 className="winter-section-title text-xs sm:text-sm font-extrabold text-slate-800 tracking-tight">
             КАРТИ
           </h2>
         </div>
